@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>ADC Veri Görüntüleme</title>
+  <title>ADC Data Display</title>
   <script type="module">
     // Firebase modülleri
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -29,7 +29,7 @@
       const adcRef = ref(db, "sensor/adcValue");
       onValue(adcRef, (snapshot) => {
         const val = snapshot.val();
-        valueDiv.innerText = "ADC Değeri: " + val;
+        valueDiv.innerText = "ADC Value: " + val;
       });
     };
   </script>
