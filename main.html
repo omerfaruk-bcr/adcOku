@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ADC Veri Görüntüleme</title>
+  <script type="module">
+    // Firebase modülleri
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Senin Firebase config'in
+    const firebaseConfig = {
+      apiKey: "AIzaSyA4rweUxhMT2UkL5iHw8XEjeZ0TSbXMFRE",
+      authDomain: "veripaylastir.firebaseapp.com",
+      databaseURL: "https://veripaylastir-default-rtdb.firebaseio.com/",
+      projectId: "veripaylastir",
+      storageBucket: "veripaylastir.firebasestorage.app",
+      messagingSenderId: "755136171679",
+      appId: "1:755136171679:web:fc622e4094f4d78d251caa"
+    };
+
+    // Firebase başlat
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.onload = () => {
+      const valueDiv = document.getElementById("value");
+
+      const adcRef = ref(db, "sensor/adcValue");
+      onValue(adcRef, (snapshot) => {
+        const val = snapshot.val();
+        valueDiv.innerText = "ADC Değeri: " + val;
+      });
+    };
+  </script>
+</head>
+<body>
+  <h1>ESP32 Firebase Veri</h1>
+  <div id="value">Yükleniyor...</div>
+</body>
+</html>
